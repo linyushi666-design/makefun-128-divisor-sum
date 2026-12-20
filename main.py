@@ -92,7 +92,7 @@ def _fermat_factor(n, limit=256):
             immediately splits balanced semiprimes whose factors are near sqrt(n).
             """
     a = isqrt(n)
-    if a * a < n:
+            if a * a < n:
                 a += 1
     for _ in range(limit):
                 b2 = a * a - n
@@ -100,7 +100,7 @@ def _fermat_factor(n, limit=256):
                 if b * b == b2 and a > b:
                     return a - b
                 a += 1
-    return None
+            return None
 
 
 def _factor(n, out):
@@ -109,9 +109,9 @@ def _factor(n, out):
     if is_prime(n):
                 out[n] = out.get(n, 0) + 1
         return
-    d = _fermat_factor(n) or _pollard_rho(n)
-    _factor(d, out)
-    _factor(n // d, out)
+            d = _fermat_factor(n) or _pollard_rho(n)
+            _factor(d, out)
+            _factor(n // d, out)
 
 
 _cache = {}
@@ -144,7 +144,7 @@ def divisor_sum(n):
         for p, e in fac.items():
                     # (p^(e+1) - 1) / (p - 1)
                     total *= (pow(p, e + 1) - 1) // (p - 1)
-        _cache[n] = total
+                _cache[n] = total
         return total
 
 
