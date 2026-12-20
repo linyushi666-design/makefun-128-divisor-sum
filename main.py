@@ -122,30 +122,30 @@ def divisor_sum(n):
         return 0
     if n == 1:
         return 1
-    hit = _cache.get(n)
-    if hit is not None:
-        return hit
-    m = n
-    fac = {}
-    for p in _SMALL:
-        if p * p > m:
-            break
-        if m % p == 0:
-            e = 0
-            while m % p == 0:
-                m //= p
-                e += 1
-            fac[p] = e
-        if m == 1:
-            break
-    if m > 1:
-        _factor(m, fac)
-    total = 1
-    for p, e in fac.items():
-        # (p^(e+1) - 1) / (p - 1)
-        total *= (pow(p, e + 1) - 1) // (p - 1)
-    _cache[n] = total
-    return total
+        hit = _cache.get(n)
+        if hit is not None:
+            return hit
+        m = n
+        fac = {}
+        for p in _SMALL:
+            if p * p > m:
+                break
+            if m % p == 0:
+                e = 0
+                while m % p == 0:
+                    m //= p
+                    e += 1
+                fac[p] = e
+            if m == 1:
+                break
+        if m > 1:
+            _factor(m, fac)
+        total = 1
+        for p, e in fac.items():
+            # (p^(e+1) - 1) / (p - 1)
+            total *= (pow(p, e + 1) - 1) // (p - 1)
+        _cache[n] = total
+        return total
 
 
 def solve_bytes(data):
