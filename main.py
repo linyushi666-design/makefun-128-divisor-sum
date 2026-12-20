@@ -86,20 +86,20 @@ def _pollard_rho(n):
 
 
 def _fermat_factor(n, limit=256):
-    """Return a factor when n's factors are close, else None.
-
+            """Return a factor when n's factors are close, else None.
+        
     A short Fermat search is nearly free compared with Pollard rho and
-    immediately splits balanced semiprimes whose factors are near sqrt(n).
-    """
+            immediately splits balanced semiprimes whose factors are near sqrt(n).
+            """
     a = isqrt(n)
     if a * a < n:
-        a += 1
+                a += 1
     for _ in range(limit):
-        b2 = a * a - n
-        b = isqrt(b2)
-        if b * b == b2 and a > b:
-            return a - b
-        a += 1
+                b2 = a * a - n
+                b = isqrt(b2)
+                if b * b == b2 and a > b:
+                    return a - b
+                a += 1
     return None
 
 
@@ -107,7 +107,7 @@ def _factor(n, out):
     if n == 1:
         return
     if is_prime(n):
-        out[n] = out.get(n, 0) + 1
+                out[n] = out.get(n, 0) + 1
         return
     d = _fermat_factor(n) or _pollard_rho(n)
     _factor(d, out)
@@ -139,11 +139,11 @@ def divisor_sum(n):
             if m == 1:
                 break
         if m > 1:
-            _factor(m, fac)
+                    _factor(m, fac)
         total = 1
         for p, e in fac.items():
-            # (p^(e+1) - 1) / (p - 1)
-            total *= (pow(p, e + 1) - 1) // (p - 1)
+                    # (p^(e+1) - 1) / (p - 1)
+                    total *= (pow(p, e + 1) - 1) // (p - 1)
         _cache[n] = total
         return total
 
@@ -151,12 +151,12 @@ def divisor_sum(n):
 def solve_bytes(data):
     parts = data.split()
     if not parts:
-        return ""
+                return ""
     nums = [int(x) for x in parts]
-    # Brief format: line 1 is N, followed by N integers. Robust fallback:
-    # if the first value is not the count of the rest, every value is a query.
+            # Brief format: line 1 is N, followed by N integers. Robust fallback:
+            # if the first value is not the count of the rest, every value is a query.
     if len(nums) >= 2 and nums[0] == len(nums) - 1:
-        nums = nums[1:]
+                nums = nums[1:]
     return "\n".join(str(divisor_sum(abs(n))) for n in nums) + "\n"
 
 
@@ -176,15 +176,15 @@ def main():
     output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     files = sorted(glob.glob(os.path.join(input_dir, "*.in")))
     if files:
-        os.makedirs(output_dir, exist_ok=True)
-        for path in files:
-            stem = os.path.splitext(os.path.basename(path))[0]
-            with open(path, "rb") as fh:
+                os.makedirs(output_dir, exist_ok=True)
+                for path in files:
+                    stem = os.path.splitext(os.path.basename(path))[0]
+                    with open(path, "rb") as fh:
                 result = solve_bytes(fh.read())
-            out_path = os.path.join(output_dir, stem + ".out")
-            with open(out_path, "w") as fh:
+                    out_path = os.path.join(output_dir, stem + ".out")
+                    with open(out_path, "w") as fh:
                 fh.write(result)
-            os.chmod(out_path, 0o644)
+                    os.chmod(out_path, 0o644)
         return
     sys.stdout.write(solve_bytes(sys.stdin.buffer.read()))
 
